@@ -1,0 +1,36 @@
+spring.application.name=alphabet-universe-backend
+spring.config.import=optional:file:.env[.properties]
+
+server.port=8080
+
+# Match the Topic service's 2 MiB image limit; leave room for multipart fields.
+spring.servlet.multipart.max-file-size=2MB
+spring.servlet.multipart.max-request-size=3MB
+
+# AWS Cognito JWT
+spring.security.oauth2.resourceserver.jwt.issuer-uri=${AWS_COGNITO_ISSUER_URI}
+aws.cognito.client-id=${AWS_COGNITO_CLIENT_ID}
+aws.cognito.domain=${AWS_COGNITO_DOMAIN}
+app.frontend-url=${FRONTEND_URL:http://localhost:3000}
+
+# PostgreSQL (Amazon RDS)
+spring.datasource.url=${DB_URL}
+spring.datasource.username=${DB_USERNAME}
+spring.datasource.password=${DB_PASSWORD}
+spring.datasource.driver-class-name=org.postgresql.Driver
+
+# JPA & HikariCP
+spring.jpa.hibernate.ddl-auto=none
+spring.jpa.show-sql=false
+spring.jpa.open-in-view=false
+spring.datasource.hikari.maximum-pool-size=5
+
+# Dictionary API
+merriam-webster.api-key=${MERRIAM_WEBSTER_API_KEY:}
+
+# AWS S3 & Region
+aws.region=${AWS_REGION:us-east-1}
+aws.s3.region=${AWS_S3_REGION:us-east-1}
+aws.s3.bucket=${AWS_S3_BUCKET}
+
+app.cors.allowed-origins=${CORS_ALLOWED_ORIGINS:http://localhost:3000,http://localhost:5173}
