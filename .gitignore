@@ -1,0 +1,48 @@
+# ==========================================================================
+# Signly Monorepo — Strict Security & Build Ignore Rules
+# ==========================================================================
+
+# Sensitive Credentials & Environment Files (NEVER COMMIT)
+.env
+.env.*
+!.env.example
+!frontend/.env.example
+!backend/.env.example
+*.csv
+*.pem
+*.key
+*.p12
+*.jks
+*.sql
+*.zip
+*credentials*
+*accessKeys*
+application.properties
+application-*.properties
+!application.properties.example
+application-secret.properties
+
+# Frontend Build & Dependencies
+node_modules/
+frontend/node_modules/
+dist/
+frontend/dist/
+.vite/
+
+# Backend Build & IDE
+target/
+backend/target/
+backend/build/
+backend/.mvn/wrapper/maven-wrapper.jar
+.idea/
+*.iml
+*.iws
+*.ipr
+.classpath
+.project
+.settings/
+.sts4-cache/
+.vscode/
+*.log
+.DS_Store
+Thumbs.db
